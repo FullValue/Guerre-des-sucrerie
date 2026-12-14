@@ -12,7 +12,10 @@ Puis ouvrir http://localhost:4173.
 
 ## Mise en ligne
 
-Le site est 100 % statique (HTML, CSS, JavaScript, Three.js r160 embarqué), sans étape de build. Il suffit de publier le dossier `royaume-sucre/dist/` sur n’importe quel hébergeur statique. Pour GitHub Pages, publier la branche `main` à la racine : `index.html` redirige vers le jeu.
+Le site est 100 % statique (HTML, CSS, JavaScript, Three.js r160 embarqué), sans étape de build.
+
+- **Vercel** : importer le dépôt, laisser les réglages par défaut. `vercel.json` indique déjà le dossier publié (`royaume-sucre/dist`), sans installation ni build, avec les en-têtes de cache.
+- **GitHub Pages** : publier la branche `main` à la racine, `index.html` redirige vers le jeu.
 
 ## Organisation
 
