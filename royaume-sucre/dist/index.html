@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#201426">
+  <meta name="description" content="Entre dans La Guerre des Sucreries, une aventure de plateforme en 3D. Choisis ton héros, traverse le Royaume Sucré et défie les légumes dans ton navigateur.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="La Guerre des Sucreries — L’aventure 3D">
+  <meta property="og:description" content="Un jeu de plateforme 3D gratuit dans ton navigateur : trois héros sucrés, trois mondes, trois boss légumes.">
+  <meta property="og:image" content="assets/collines.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>La Guerre des Sucreries — L’aventure 3D</title>
+  <link rel="icon" href="assets/bonbon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/collines.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/titre.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="style.css?v=8">
+  <script defer src="app.js?v=8"></script>
+</head>
+<body>
+  <svg class="symbol-bank" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-pad" viewBox="0 0 24 24"><path d="M7.2 6.5h9.6c2.3 0 3.8 1.6 4.4 4.3l.8 4.4c.5 2.5-.8 4.2-2.7 4.2-1.6 0-2.5-1.3-3.8-3.1h-7c-1.3 1.8-2.2 3.1-3.8 3.1-1.9 0-3.2-1.7-2.7-4.2l.8-4.4c.6-2.7 2.1-4.3 4.4-4.3Z"/><path d="M7.2 9.5v4.6M4.9 11.8h4.6"/><circle cx="17.4" cy="10.6" r=".7"/><circle cx="15.3" cy="13" r=".7"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.8a1.2 1.2 0 0 1 1.8-1l12 7.2a1.17 1.17 0 0 1 0 2l-12 7.2a1.2 1.2 0 0 1-1.8-1Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l5 6m0-6-5 6"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0.8c1.7 7.2 4.2 9.5 11.2 11.2-7 1.7-9.5 4-11.2 11.2C10.3 16 7.8 13.7.8 12 7.8 10.3 10.3 8 12 .8Z"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M5.5 9h.5m3 0h.5m3 0h.5m3 0h.5M5.5 12h.5m3 0h.5m3 0h.5m3 0h.5m-8.5 3.3h8"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20.5 3.4C10 2.5 4 5.8 4 12.2a6.6 6.6 0 0 0 6.7 6.6c7.1 0 9.8-6.8 9.8-15.4Z"/><path d="M3 21 15 9"/></symbol>
+    <symbol id="i-candy" viewBox="0 0 24 24"><g transform="rotate(-32 12 12)"><rect x="7" y="7" width="10" height="10" rx="4"/><path d="m7 10-5-3v10l5-3m10-4 5-3v10l-5-3M10 7.5l4.5 8.5"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12Z"/><circle cx="12" cy="9" r="2.3"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-view" viewBox="0 0 24 24"><path d="M2 12s3.7-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.6"/></symbol>
+    <symbol id="i-full" viewBox="0 0 24 24"><path d="M8.5 3H3v5.5M15.5 3H21v5.5M3 15.5V21h5.5m7 0H21v-5.5"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 21C9.4 18.7 2 13.6 2 8.2A5.4 5.4 0 0 1 12 5.4 5.4 5.4 0 0 1 22 8.2C22 13.6 14.6 18.7 12 21Z"/></symbol>
+    <symbol id="i-jump" viewBox="0 0 24 24"><path d="M12 17V4m-5 5 5-5 5 5M4 20h16"/></symbol>
+    <symbol id="i-burst" viewBox="0 0 24 24"><path d="m13 2-3 7-7-2 4.5 6L2 17l8-.6L13 22l1.5-7 7 1-5-5 3-7-6 4z"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 22V4m0 1c5-5 9 4 15-1v10c-6 5-10-4-15 1"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  </svg>
+  <a class="skip" href="#aventure">Aller au contenu</a>
+  <header class="masthead">
+    <div class="wrap mast-inner">
+      <a class="brand" href="#aventure" aria-label="La Guerre des Sucreries, accueil"><img src="assets/bonbon.svg" alt="" width="45" height="41"><span>GUERRE <small>DES</small><br><em>SUCRERIES</em></span></a>
+      <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+        <a href="#aventure" aria-current="location">L’aventure</a><a href="#jouer">Le jeu</a><a href="#personnages">Personnages</a><a href="#mondes">Les mondes</a>
+      </nav>
+      <div class="head-tools">
+        <button class="round audio-btn" type="button" aria-label="Activer le son" title="Activer le son" aria-pressed="false"><svg class="ico"><use href="#i-mute"/></svg></button>
+        <button class="button mini pink" data-play><svg class="ico"><use href="#i-pad"/></svg>Jouer</button>
+        <button class="round menu-button" id="menu-button" aria-label="Ouvrir le menu" aria-controls="site-nav" aria-expanded="false"><svg class="ico"><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="aventure" aria-label="La Guerre des Sucreries">
+      <div class="hero-pictures" aria-hidden="true">
+        <img class="hero-art active" src="assets/collines.webp" alt="" fetchpriority="high">
+        <img class="hero-art" data-src="assets/foret.webp" alt="">
+        <img class="hero-art" data-src="assets/cacao.webp" alt="">
+      </div>
+      <div class="hero-shade"></div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <div class="hero-label"><span class="glint"></span> JEU D’AVENTURE &amp; DE PLATEFORME 3D</div>
+          <h1 class="game-title"><img src="assets/titre.webp" alt="La Guerre des Sucreries" fetchpriority="high"></h1>
+          <p>Les légumes ont envahi le Royaume Sucré. Attrape ta sucette et rejoins la résistance&nbsp;!</p>
+          <div class="hero-actions">
+            <button class="button primary" data-play><svg class="ico"><use href="#i-play"/></svg>Jouer maintenant</button>
+            <button class="button secondary" data-help><svg class="ico"><use href="#i-key"/></svg>Commandes</button>
+          </div>
+        </div>
+        <div class="hero-bottom">
+          <a class="scroll-link micro" href="#jouer"><span class="scroll-icon"><i></i></span> Défiler</a>
+          <div class="world-dial" role="group" aria-label="Aperçu des trois mondes">
+            <div class="dial-text" aria-live="polite"><span class="micro" id="dial-count">Monde 01 <b>/ 03</b></span><strong id="dial-name">Collines Guimauve</strong></div>
+            <div class="dial-buttons"><button class="round" id="scene-prev" aria-label="Monde précédent"><svg class="ico"><use href="#i-left"/></svg></button><button class="round" id="scene-next" aria-label="Monde suivant"><svg class="ico"><use href="#i-right"/></svg></button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="strip" aria-label="Le jeu en chiffres">
+      <div class="wrap strip-inner">
+        <div><b>3</b><span>héros à incarner</span></div>
+        <div><b>3</b><span>mondes à libérer</span></div>
+        <div><b>3</b><span>boss légumes</span></div>
+        <div><b>0&nbsp;€</b><span>direct dans le navigateur</span></div>
+      </div>
+    </div>
+    <section class="play-section" id="jouer" aria-labelledby="play-title">
+      <div class="wrap">
+        <p class="kicker"><svg class="ico"><use href="#i-star"/></svg> Comment ça marche</p>
+        <h2 id="play-title">Saute, vise, libère<span>.</span></h2>
+        <div class="steps">
+          <article class="step reveal" style="--tone:#ff9cba"><span class="step-n">01</span><svg class="ico"><use href="#i-pin"/></svg><h3>Explore l’île aux portails</h3><p>Tu arrives sur une île en 3D d’où partent les trois mondes. Les portails s’allument à mesure que tu libères le royaume.</p></article>
+          <article class="step reveal" style="--tone:#ffda67"><span class="step-n">02</span><svg class="ico"><use href="#i-jump"/></svg><h3>Bondis de gâteau en gâteau</h3><p>Double saut, bonbons à ramasser, points de passage : chaque parcours se termine devant l’arène d’un boss.</p></article>
+          <article class="step reveal" style="--tone:#a5e894"><span class="step-n">03</span><svg class="ico"><use href="#i-burst"/></svg><h3>Renvoie les légumes au potager</h3><p>Charge de la Carotte, ondes du Brocoli, graines de l’Aubergine : apprends leurs attaques et riposte à coups de sucre.</p></article>
+        </div>
+        <ul class="perks reveal">
+          <li><svg class="ico"><use href="#i-view"/></svg><span>Vue à la 1<sup>re</sup> ou à la 3<sup>e</sup> personne</span></li>
+          <li><svg class="ico"><use href="#i-pad"/></svg>Clavier, souris ou tactile</li>
+          <li><svg class="ico"><use href="#i-flag"/></svg>Sauvegarde automatique</li>
+          <li><svg class="ico"><use href="#i-full"/></svg>Rendu jusqu’en 4K</li>
+        </ul>
+      </div>
+    </section>
+    <section class="cast-section" id="personnages" aria-labelledby="cast-title">
+      <div class="wrap">
+        <div class="section-top">
+          <div><p class="kicker"><svg class="ico"><use href="#i-star"/></svg> Le casting</p><h2 id="cast-title">Les combattants<span>.</span></h2></div>
+          <div class="factions" role="group" aria-label="Choisir le camp à découvrir"><button data-faction="sucre" aria-pressed="true"><svg class="ico"><use href="#i-candy"/></svg>Sucreries</button><button data-faction="legume" aria-pressed="false"><svg class="ico"><use href="#i-leaf"/></svg>Légumes</button></div>
+        </div>
+        <div class="roster" id="roster" aria-live="polite"></div>
+      </div>
+    </section>
+    <section class="atlas-section" id="mondes" aria-labelledby="atlas-title">
+      <div class="wrap">
+        <p class="kicker"><svg class="ico"><use href="#i-star"/></svg> La carte du royaume</p>
+        <div class="section-top"><h2 id="atlas-title">Trois mondes à libérer<span>.</span></h2><div class="progress" id="progress" aria-live="polite"></div></div>
+        <div class="atlas">
+          <div class="atlas-list" id="atlas-list" role="group" aria-label="Choisir un monde"></div>
+          <div class="map-preview" id="map-preview">
+            <img id="map-picture" src="assets/collines.webp" alt="" loading="lazy">
+            <img class="map-boss" id="map-boss" src="assets/carrot.webp" alt="" loading="lazy">
+            <div class="map-shade"></div>
+            <div class="map-info" aria-live="polite">
+              <p class="kicker" id="map-kicker">Monde 01</p><h3 id="map-name">Collines Guimauve</h3>
+              <p id="map-story"></p><div class="map-actions"><button class="button primary" id="map-play"><svg class="ico"><use href="#i-play"/></svg><span>Jouer ce monde</span></button><span id="map-access"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="cta-section" aria-labelledby="cta-title">
+      <div class="wrap cta-inner reveal">
+        <img src="assets/mallow.webp" alt="" loading="lazy" width="484" height="457">
+        <div><h2 id="cta-title">Le royaume t’attend<span>.</span></h2><p>Aucune installation, aucun compte : la partie démarre en quelques secondes, sur ordinateur comme sur téléphone.</p><button class="button primary" data-play><svg class="ico"><use href="#i-play"/></svg>Jouer maintenant</button></div>
+        <img src="assets/broccoli.webp" alt="" loading="lazy" width="446" height="507">
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap foot-inner"><a class="brand" href="#aventure"><img src="assets/bonbon.svg" alt="" width="40" height="40"><span>GUERRE <small>DES</small><br><em>SUCRERIES</em></span></a><span>La Guerre des Sucreries</span><button class="text-btn" data-help>Commandes de jeu</button></div></footer>
+
+  <dialog class="sheet" id="info-dialog" aria-labelledby="info-title">
+    <button class="round sheet-close" data-close-info aria-label="Fermer"><svg class="ico"><use href="#i-close"/></svg></button>
+    <div id="info-body"></div>
+  </dialog>
+  <dialog class="game-dialog" id="game-dialog" aria-label="La Guerre des Sucreries, jeu en 3D">
+    <div class="game-shell" id="game-shell" tabindex="-1">
+      <div id="viewport" aria-label="Terrain de jeu 3D"></div>
+      <div class="game-vignette" aria-hidden="true"></div>
+      <div class="game-hud">
+        <div class="hud-left"><div class="hud-level"><span class="micro" id="hud-index">Monde 01</span><b id="hud-name">Collines Guimauve</b></div><div class="vitals"><div id="hud-hearts" aria-label="Points de vie"></div><span class="pickup-count"><svg class="ico"><use href="#i-candy"/></svg><b id="hud-sugar">0</b></span></div></div>
+        <div class="game-tools"><button class="round" id="camera-btn" aria-label="Changer de vue (V)" title="Changer de vue (V)"><svg class="ico"><use href="#i-view"/></svg></button><button class="round" id="fullscreen-btn" aria-label="Plein écran" title="Plein écran"><svg class="ico"><use href="#i-full"/></svg></button><button class="round" id="pause-btn" aria-label="Pause (P)" title="Pause (P)"><svg class="ico"><use href="#i-pause"/></svg></button><button class="round" id="quit-btn" aria-label="Quitter le jeu" title="Quitter le jeu"><svg class="ico"><use href="#i-close"/></svg></button></div>
+      </div>
+      <div id="boss-hud" hidden><span class="micro">Boss</span><b id="boss-name"></b><div><i id="boss-bar"></i></div></div>
+      <div class="crosshair" id="crosshair" hidden></div>
+      <div id="game-notice" class="game-notice" role="status"></div>
+      <div class="game-hint"><span><kbd>ZQSD</kbd> / <kbd>WASD</kbd> Déplacer</span><span><kbd>Espace</kbd> Sauter</span><span><kbd>F</kbd> Tirer</span><span><kbd>V</kbd> Vue</span></div>
+      <div class="touch-controls" aria-label="Commandes tactiles">
+        <div class="stick" id="stick" role="group" aria-label="Joystick de déplacement"><i></i></div>
+        <div class="touch-actions"><button class="round" id="touch-fire" aria-label="Lancer du sucre"><svg class="ico"><use href="#i-burst"/></svg></button><button class="round" id="touch-jump" aria-label="Sauter"><svg class="ico"><use href="#i-jump"/></svg></button></div>
+      </div>
+      <div class="game-curtain" id="game-curtain"><div class="game-card" id="game-card"></div></div>
+    </div>
+  </dialog>
+</body>
+</html>
